@@ -2,7 +2,9 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig(({ mode }) => {
-  const { SITE_URL = '', PORT = '3001' } = loadEnv(mode, '..', '')
+  const env = loadEnv(mode, '..', '')
+  const { PORT = '3001', VERCEL_PROJECT_PRODUCTION_URL: vercel } = env
+  const SITE_URL = env.SITE_URL || (vercel ? `https://${vercel}` : '')
   return {
     plugins: [
       react(),

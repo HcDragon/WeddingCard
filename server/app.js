@@ -60,17 +60,21 @@ export function createApp({ db, adminPassword = '', clientDir, trustProxy = 0 })
   app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }))
   app.use(compression())
 
-  app.get('/api/health', (req, res) => res.json({ ok: true }))
+  // Also checks the database, so opening this page shows whether RSVPs can be saved.
+  app.get('/api/health', limit(60), async (req, res) => {
+    await db.ping()
+    res.json({ ok: true })
+  })
 
-  app.post('/api/rsvp', limit(30), express.json({ limit: '10kb' }), (req, res) => {
+  app.post('/api/rsvp', limit(30), express.json({ limit: '10kb' }), async (req, res) => {
     const { value, errors } = parseRsvp(req.body)
     if (errors) return res.status(400).json({ errors })
-    db.add(value)
+    await db.add(value)
     res.status(201).json({ ok: true })
   })
 
-  app.get('/api/guests.csv', limit(30), requirePassword(adminPassword), (req, res) => {
-    const rows = db.all().map(r => [
+  app.get('/api/guests.csv', limit(30), requirePassword(adminPassword), async (req, res) => {
+    const rows = (await db.all()).map(r => [
       r.created_at, r.name, r.phone, r.guests, r.wedding ? 'हाँ' : 'नहीं', r.reception ? 'हाँ' : 'नहीं', r.message,
     ])
     const head = ['समय (UTC)', 'नाम', 'मोबाइल', 'अतिथि', 'विवाह', 'आशीर्वाद समारोह', 'संदेश']
@@ -91,7 +95,7 @@ export function createApp({ db, adminPassword = '', clientDir, trustProxy = 0 })
     if (res.headersSent) return next(err)
     const status = err.status ?? 500
     if (status >= 500) console.error(err)
-    res.status(status).json({ error: 'कुछ गड़बड़ हुई। कृपया पुनः प्रयास करें।' })
+    res.status(status).json({ error: 'कुछ गड़बड़ हुई। कृपया पुनः प्रयास करें या WhatsApp पर बताएं।' })
   })
   return app
 }

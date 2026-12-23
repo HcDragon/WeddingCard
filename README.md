@@ -11,13 +11,17 @@ npm run dev
 
 Open http://localhost:5173. To see it on your phone, join the same Wi-Fi and open the "Network" address it prints.
 
-## Put it online
+## Put it on Vercel
 
-It needs a host that runs Node (Render, Railway, a VPS). Netlify Drop and GitHub Pages cannot run the backend, so the RSVP form would not work there.
+1. On vercel.com choose **Add New > Project** and import this GitHub repo. Keep the root directory as the repo root; `vercel.json` sets up the two services, `client` (the website) and `server` (everything under `/api/`).
+2. Under **Environment Variables** add `ADMIN_PASSWORD` (your own long password), then deploy.
+3. In the project open **Storage**, create a **Neon** Postgres database in the **Singapore** region and connect it to the project. This adds `DATABASE_URL`.
+4. **Deployments > Redeploy**, so the site picks up the database.
+5. Open `/api/health` on the site. `{"ok":true}` means RSVPs can be saved. Send a test RSVP too.
 
-1. Set the values in `.env.example` on the host, or copy the file to `.env`.
-2. Run `npm install && npm run build`, then `npm start`.
-3. Point `DB_FILE` at a persistent disk. Many hosts wipe normal files at each deploy, and the RSVPs would be lost.
+Every push to `main` then updates the site by itself.
+
+Any other Node host works as well: `npm install && npm run build`, then `npm start`. Set `DATABASE_URL`, or point `DB_FILE` at a persistent disk.
 
 ## See who is coming
 
