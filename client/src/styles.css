@@ -1,0 +1,157 @@
+@font-face{font-family:Tiro;src:url(/assets/tiro-devanagari-hindi-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:swap}
+@font-face{font-family:Tiro;src:url(/assets/tiro-devanagari-hindi-latin-400-normal.woff2) format('woff2');font-display:swap}
+
+:root{
+  --red:#8a1c22;--wine:#9b2335;--brown:#7d4f16;--gold:#d4a24c;--cream:#fff8ee;
+  --column:520px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+/* keep the scrollbar's space from the start, so opening the curtains does not shift the page */
+html{scrollbar-gutter:stable}
+html.locked{overflow:hidden}
+html.warming .in *{opacity:1!important}
+body{background:#7d2b3d;color:var(--red);font:clamp(15px,4.2vw,19px)/1.65 Tiro,serif;text-align:center;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:var(--column);margin:auto;container-type:inline-size;background:#fbe4e1;overflow-x:clip}
+
+/* ---- Pages ----
+   The painting is a border image: the curtain stays on top, the scene stays at the
+   bottom, and only the plain middle stretches as the text grows. 1cqw = 1% of the column. */
+.page{--b:38.017%;--bw:67.6cqw;position:relative;min-height:177.8cqw;display:flex;flex-direction:column;border:solid transparent;border-width:62.45cqw 9.55cqw var(--bw);border-image:none}
+.page.near{border-image:var(--art) 35.124% 9.552% var(--b) fill stretch}
+.temple{--b:36.364%;--bw:64.7cqw;--art:url(/assets/temple.webp)}
+.hands{--art:url(/assets/hands.webp)}
+.garland{--b:29.752%;--bw:52.9cqw;--art:url(/assets/garland.webp)}
+.together{--b:44.215%;--bw:78.6cqw;--art:url(/assets/together.webp)}
+.feet{--art:url(/assets/feet.webp)}
+.in{position:relative;isolation:isolate;margin-top:-27cqw}
+
+@media (max-width:600px){
+  .temple{--art:url(/assets/temple-phone.webp)}
+  .hands{--art:url(/assets/hands-phone.webp)}
+  .garland{--art:url(/assets/garland-phone.webp)}
+  .together{--art:url(/assets/together-phone.webp)}
+  .feet{--art:url(/assets/feet-phone.webp)}
+}
+
+/* Light and water over the painted scene */
+.fx{position:absolute;left:-9.55cqw;right:-9.55cqw;bottom:calc(var(--bw)*-1);height:var(--bw)}
+.fx i{position:absolute;aspect-ratio:1;border-radius:50%;opacity:0}
+.flame{background:radial-gradient(circle,#ffe9a8cc,#ff9a2e55 35%,transparent 68%)}
+.halo{background:radial-gradient(circle,#ffeeb84d,#ffd36b26 45%,transparent 70%)}
+.fx .ripple{aspect-ratio:3.4;border:2px solid #fff;box-shadow:inset 0 0 10px #fff9}
+.spark{background:#fff3c4;box-shadow:0 0 8px 3px #ffc94d}
+
+.flyer{position:absolute;left:0;top:0;width:26px;height:26px;opacity:0;pointer-events:none}
+.bird{width:20px;height:20px;fill:none;stroke:#4b3a3f;stroke-width:1.8;stroke-linecap:round}
+.butterfly{fill:#f39a2d;stroke:#8a3b12;stroke-width:.8}
+.butterfly:nth-of-type(2){fill:#d9608a;stroke:#7a1f45}
+.mandala{position:absolute;z-index:-1;left:-4%;top:-6%;width:108%;aspect-ratio:1;opacity:.4;pointer-events:none}
+.mandala svg{position:absolute;inset:0;fill:none;stroke:#c9973f;stroke-width:.6;will-change:transform}
+
+/* ---- Text ---- */
+h1,h2,h3{font-weight:400;line-height:1.4}
+h1{font-size:2.3em}
+h2{font-size:1.55em;margin-top:6px}
+h3{font-size:1.2em}
+p{margin:6px 0}
+ul,ol{list-style:none}
+ul li{padding:2px 0;text-wrap:balance}
+.line{display:block;text-wrap:balance}
+.small{font-size:.94em}
+.soft{color:var(--brown)}
+hr{border:0;height:2px;width:70%;margin:18px auto;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.btn{display:inline-block;margin:6px 4px;padding:8px 22px;min-height:44px;font:inherit;line-height:1.6;color:#fff6e6;background:var(--wine);border:2px solid var(--gold);border-radius:40px;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.btn:active{background:#7a1828}
+.btn:disabled{cursor:default;opacity:.75}
+:focus-visible{outline:3px solid #1d5f78;outline-offset:3px}
+
+/* ---- Opening page ---- */
+.ganesh{font-size:1.9em;color:#c2410c}
+.ganesha{position:relative;width:80%;margin:4px auto}
+.ganesha img{position:relative;display:block;width:100%;height:auto}
+.rays{position:absolute;inset:-12%;border-radius:50%;background:url(/assets/rays.webp) center/100% 100%;will-change:transform}
+.shlok{font-size:1.1em}
+.cue{height:26px}
+.cue i{display:inline-block;width:14px;height:14px;border:solid var(--red);border-width:0 2px 2px 0;rotate:45deg}
+
+/* ---- Couple ---- */
+.bride,.groom{color:transparent;background:linear-gradient(100deg,var(--red) 42%,#e9b44c 50%,var(--red) 58%) 100% 0/300% 100%;background-clip:text;-webkit-background-clip:text}
+.knot{position:relative;width:46%;margin:4px auto;aspect-ratio:700/548}
+.knot img{position:absolute;inset:0;width:100%;height:auto}
+.knot .left{clip-path:inset(0 50% 0 0)}
+.knot .right{clip-path:inset(0 0 0 49.8%)}
+.date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 10px;margin:14px 0}
+.date .m{grid-column:1/-1;font-size:1.4em}
+.date .side{border-block:1px solid var(--red)}
+.date b{font-size:2.8em;font-weight:400;line-height:1.1}
+
+/* keep the first lines clear of the hanging garlands */
+.feet .in>p:first-child{max-width:80%;margin-inline:auto;text-wrap:balance}
+
+/* ---- Ceremonies: two small cards per row; the open one takes a full row ---- */
+.events{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:10px;margin:12px 0 18px}
+.events li{padding:0;min-width:0}
+.events li.open{grid-column:1/-1;z-index:1}
+.tile{height:100%;overflow:hidden;background:#fff8ee;border:2px solid var(--gold);border-radius:18px;box-shadow:0 4px 12px #8a1c2226}
+.open .tile{box-shadow:0 8px 24px #8a1c2240}
+.tile button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-height:148px;padding:12px 8px 10px;font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.open .tile button{min-height:0}
+.tile button:focus-visible{outline-offset:-5px;border-radius:16px}
+.tile svg{width:46px;height:46px;fill:none;stroke:var(--wine);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.tile button:active svg{transform:scale(.86)}
+.tile .title{line-height:1.35;text-wrap:balance}
+.tile .day{margin-top:auto;font-size:.9em;color:var(--brown)}
+.plus{position:absolute;top:10px;right:10px;width:14px;height:14px;background:linear-gradient(var(--wine) 0 0) center/100% 2px no-repeat,linear-gradient(var(--wine) 0 0) center/2px 100% no-repeat;transition:rotate .4s}
+.open .day{display:none}
+.open .plus{rotate:135deg}
+.details{padding:0 14px 12px;color:var(--brown)}
+.details p{margin:3px 0;text-wrap:balance}
+.details strong{font-weight:400;color:var(--red)}
+.details .left-days{color:var(--red);font-size:1.1em}
+
+/* ---- Countdown and RSVP ---- */
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+#count div{background:var(--cream);border:2px solid var(--gold);border-radius:40px 40px 10px 10px;padding:10px 0 8px;font-size:.85em}
+#count b{display:block;font-size:1.8em;font-weight:400;line-height:1.3;font-variant-numeric:tabular-nums}
+.today{font-size:1.5em}
+.card{display:grid;gap:14px;margin:12px 0;padding:18px 16px;text-align:left;background:var(--cream);border:2px solid var(--gold);border-radius:18px}
+.card h2,.card p{text-align:center;margin:0}
+.card .btn{justify-self:center;text-align:center}
+.card input:not([type=checkbox]),.card textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;font:inherit;font-size:max(16px,1em);color:#4a1216;background:#fff;border:1px solid #b98a4a;border-radius:10px}
+.card textarea{resize:vertical}
+.card [aria-invalid=true]{border:2px solid #b3131f!important}
+.error{display:block;margin-top:6px;color:#b3131f;font-size:.92em}
+fieldset{border:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;line-height:1.4}
+.check input{flex:none;width:22px;height:22px;accent-color:var(--wine)}
+.stepper{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:4px}
+.stepper input{margin:0!important;text-align:center}
+.stepper button{font:inherit;font-size:1.4em;line-height:1;color:var(--wine);background:#fbe4e1;border:1px solid #b98a4a;border-radius:10px;cursor:pointer;touch-action:manipulation}
+
+/* ---- Curtains ----
+   --open goes from 0 to 1. On a phone they leave the screen; on a wide screen they
+   stop at the edges of the invitation and frame it. */
+#gate{--open:0;position:fixed;inset:0;z-index:10;display:grid;place-items:center;container-type:size;overflow:hidden}
+#gate.open{pointer-events:none}
+.curtain{--rest:max(0cqw,(100cqw - var(--column))/2);--shift:calc(var(--open)*(51cqw - var(--rest)));position:absolute;top:0;bottom:0;width:51cqw;will-change:translate}
+.curtain.l{left:0;translate:calc(var(--shift)*-1) 0}
+.curtain.r{right:0;translate:var(--shift) 0}
+.curtain i{will-change:transform;position:absolute;inset:-2% 0;transform-origin:top;background:linear-gradient(#0003,transparent 25% 70%,#0004),repeating-linear-gradient(90deg,#8f3a4f 0,#c96a7d 14px,#efb0b8 26px,#d98592 34px,#a34a5e 50px,#8f3a4f 56px)}
+/* extra cloth on the outer side, so swaying never uncovers the edge */
+.curtain.l i{left:-120px;border-right:6px solid var(--gold)}
+.curtain.r i{right:-120px;border-left:6px solid var(--gold)}
+@media (max-width:520px){#gate.done{display:none}}
+.seal{position:relative;width:min(84cqw,340px);padding:26px 18px;background:#fdf1e6;border:4px double #c9973f;border-radius:180px 180px 20px 20px;box-shadow:0 10px 40px #0007}
+.seal img{width:62%;height:auto}
+
+#mute{position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));z-index:11;width:48px;height:48px;padding:0}
+#mute[aria-pressed=false]{opacity:.55}
+
+.petals{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;left:0;top:-24px;width:11px;height:15px;border-radius:80% 0;background:#e8647f;opacity:.7;will-change:transform}
+.petals i:nth-child(3n){background:#f7a81b}
+
+@media (hover:hover){.btn:hover:not(:disabled){background:#b32c41}}
+@media (min-width:900px){:root{--column:560px}}
+@media (prefers-reduced-motion:reduce){.petals,.cue{display:none}}
