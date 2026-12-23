@@ -1,0 +1,8 @@
+# Source photos and card references: not used by the site
+assets/ref-*.jpg
+assets/baraat-elephant.jpg
+assets/ganesha-medallion.jpg
+assets/floral-top.jpg
+assets/floral-bottom-ref.jpg
+node_modules/
+dist/
