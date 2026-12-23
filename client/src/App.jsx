@@ -6,7 +6,7 @@ import Gate from './components/Gate.jsx'
 import Mandala from './components/Mandala.jsx'
 import Page from './components/Page.jsx'
 import Petals from './components/Petals.jsx'
-import { bride, children, groom, hosts, invitation, phones, relatives, shlok, venueNote, whatsapp } from './content.js'
+import { bride, children, groom, hosts, invitation, phones, relatives, shlok, venueNote } from './content.js'
 import { gsap, MOTION_OK, useGSAP } from './gsap.js'
 
 const Lines = ({ of }) => of.map((line, i) => <span className="line" key={i}>{line}</span>)
@@ -114,7 +114,6 @@ export default function App() {
           <hr />
           <h2 data-reveal>संपर्क सूत्र</h2>
           <p data-reveal>{phones.map(p => <a className="btn" key={p.href} href={p.href}>{p.label}</a>)}</p>
-          <p data-reveal><a className="btn" href={whatsapp} target="_blank" rel="noopener">WhatsApp पर उपस्थिति बताएं</a></p>
         </Page>
       </main>
     </>

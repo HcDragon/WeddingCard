@@ -21,7 +21,7 @@ Open http://localhost:5173. To see it on your phone, join the same Wi-Fi and ope
 
 | What | Where |
 |---|---|
-| Names, dates, venues, phone numbers, WhatsApp message | `client/src/content.js` |
+| Names, dates, venues, phone numbers | `client/src/content.js` |
 | Animations | `client/src/animations.js` |
 | Colours and layout | `client/src/styles.css` |
 | Ceremony cards and their icons | `client/src/components/Events.jsx` |

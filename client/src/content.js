@@ -94,5 +94,3 @@ export const phones = [
   { label: '70453 25258', href: 'tel:+917045325258' },
   { label: '70453 25487', href: 'tel:+917045325487' },
 ]
-
-export const whatsapp = `https://wa.me/917045325258?text=${encodeURIComponent('हम दीक्षा संग वैभव के विवाह समारोह में सम्मिलित होंगे।')}`
