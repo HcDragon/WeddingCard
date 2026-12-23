@@ -3,7 +3,7 @@ import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '..', '')
-  const { PORT = '3001', VERCEL_PROJECT_PRODUCTION_URL: vercel } = env
+  const vercel = env.VERCEL_PROJECT_PRODUCTION_URL
   const SITE_URL = env.SITE_URL || (vercel ? `https://${vercel}` : '')
   return {
     plugins: [
@@ -16,7 +16,6 @@ export default defineConfig(({ mode }) => {
           : [],
       },
     ],
-    server: { proxy: { '/api': `http://localhost:${PORT}` } },
     build: { assetsDir: 'build' },
   }
 })

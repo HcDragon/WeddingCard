@@ -110,24 +110,11 @@ hr{border:0;height:2px;width:70%;margin:18px auto;background:linear-gradient(90d
 .details strong{font-weight:400;color:var(--red)}
 .details .left-days{color:var(--red);font-size:1.1em}
 
-/* ---- Countdown and RSVP ---- */
+/* ---- Countdown ---- */
 #count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
 #count div{background:var(--cream);border:2px solid var(--gold);border-radius:40px 40px 10px 10px;padding:10px 0 8px;font-size:.85em}
 #count b{display:block;font-size:1.8em;font-weight:400;line-height:1.3;font-variant-numeric:tabular-nums}
 .today{font-size:1.5em}
-.card{display:grid;gap:14px;margin:12px 0;padding:18px 16px;text-align:left;background:var(--cream);border:2px solid var(--gold);border-radius:18px}
-.card h2,.card p{text-align:center;margin:0}
-.card .btn{justify-self:center;text-align:center}
-.card input:not([type=checkbox]),.card textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;font:inherit;font-size:max(16px,1em);color:#4a1216;background:#fff;border:1px solid #b98a4a;border-radius:10px}
-.card textarea{resize:vertical}
-.card [aria-invalid=true]{border:2px solid #b3131f!important}
-.error{display:block;margin-top:6px;color:#b3131f;font-size:.92em}
-fieldset{border:0}
-.check{display:flex;align-items:center;gap:10px;min-height:44px;line-height:1.4}
-.check input{flex:none;width:22px;height:22px;accent-color:var(--wine)}
-.stepper{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:4px}
-.stepper input{margin:0!important;text-align:center}
-.stepper button{font:inherit;font-size:1.4em;line-height:1;color:var(--wine);background:#fbe4e1;border:1px solid #b98a4a;border-radius:10px;cursor:pointer;touch-action:manipulation}
 
 /* ---- Curtains ----
    --open goes from 0 to 1. On a phone they leave the screen; on a wide screen they

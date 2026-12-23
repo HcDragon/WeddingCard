@@ -197,7 +197,7 @@ export function flipCards(grid, update, opened) {
   const height = grid.offsetHeight
   update()
   const options = { duration: 0.6, ease: 'power3.inOut' }
-  flip = gsap.timeline({ onComplete: refresh })
+  flip = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() })
     .fromTo(grid, { height }, { height: grid.offsetHeight, ...options, clearProps: 'height' }, 0)
     .add(Flip.from(state, { absolute: true, ...options }), 0)
   if (opened) {
@@ -240,5 +240,3 @@ export function burst(from, count = 36, power = 1) {
   }
   gsap.to(box.children, { opacity: 0, duration: 0.8, delay: 1.8, onComplete: () => box.remove() })
 }
-
-export const refresh = () => ScrollTrigger.refresh()
